@@ -1,0 +1,12 @@
+{
+  "version": "7.8.1",
+  "metrics": {
+    "coreWebVitalsPotential": 9.2,
+    "crawlArchitecture": 9.5,
+    "realEstateEEAT": 9.1,
+    "aiDiscovery": 9.1,
+    "scaleSafety": 9
+  },
+  "average": 9.2,
+  "generatedAt": "2026-12-27T01:11:14.499Z"
+}

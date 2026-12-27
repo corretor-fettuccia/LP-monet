@@ -1,0 +1,26 @@
+# Monet
+
+> Conheça o Monet, da Bold Inc., no Centro de Canoas: apartamentos de 2 e 3 dormitórios e lazer no rooftop com piscina. Explore o prédio em 3D.
+
+## Informações principais
+
+- Localização: Rua Guilherme Morsch, 116, Canoas, RS
+- Tipologia declarada: Place
+- Página oficial: [Monet](https://monet-canoas.com.br/)
+
+## Conteúdo da página
+
+- More no Centro de Canoas com piscina no rooftop e vista para a cidade
+- Um pavimento inteiro de lazer, no Centro de Canoas
+- Galeria
+- Olhe em volta e sinta-se em casa!
+- No Centro de Canoas, perto do que você usa todo dia
+- Agende sua visita e tenha acesso a condições exclusivas.
+
+## Conteúdo detalhado
+
+- [Descrição estruturada da página](llms-full.txt)
+
+## Condições comerciais e atendimento
+
+Valores, disponibilidade, condições financeiras e prazos devem ser confirmados com o responsável. Formulários de contato e agendamento exigem ação e consentimento do visitante.
