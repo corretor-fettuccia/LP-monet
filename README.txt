@@ -1,7 +1,7 @@
 LANDING PAGE COMPILADA — IMOBIFY STUDIO 7.8.4
 
 Projeto: Bold - Monet Canoas
-Gerado em: 27/12/2026, 18:13:23
+Gerado em: 27/12/2026, 19:47:09
 
 PUBLICAÇÃO
 Envie todo o conteúdo desta pasta para a raiz do seu serviço de hospedagem, GitHub Pages, Netlify, Vercel ou servidor web. A página é estática e não exige banco de dados.
@@ -18,7 +18,7 @@ Os formulários e CTAs usam as integrações configuradas no editor. O Form.v4 m
 MÍDIA INCLUÍDA
 apple-touch-icon.png
 icon.svg
-share.jpg
+share.png
 assets/images/hero-blend-poster-1.jpg
 assets/images/hero-blend-skyimage-2.jpg
 assets/files/hero-blend-modelo-3d-3.glb

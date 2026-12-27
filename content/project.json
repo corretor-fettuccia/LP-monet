@@ -89,7 +89,7 @@
     "sitemapEnabled": "yes",
     "sitemapChangefreq": "weekly",
     "sitemapPriority": "1.0",
-    "ogImage": "./share.jpg",
+    "ogImage": "./share.png",
     "favicon": "./icon.svg",
     "robots": "index, follow",
     "propertyName": "Monet",
@@ -136,50 +136,43 @@
   },
   "sections": [
     {
-      "id": "hero-blend-1797990800486-qp2jw",
-      "type": "hero-blend",
+      "id": "menu-fixo-adaptavel-pro-1798325972922-4sih4",
+      "type": "menu-fixo-adaptavel-pro",
       "props": {
-        "mode": "hero",
-        "blendConfig": "{\"format\":\"ImobifyHeroBlend\",\"version\":1,\"model\":\"assets/files/hero-blend-modelo-3d-3.glb\",\"modelName\":\"Monet_Bold_v9.D_otimizado.glb\",\"sunAzimuth\":118,\"sunElevation\":38,\"view\":{\"pos\":[78,34,52],\"target\":[5,19,-2],\"fov\":34},\"spots\":[{\"id\":\"s1\",\"eyebrow\":\"Bold Inc. · Canoas/RS\",\"title\":\"Monet\",\"text\":\"Térreo com pilotis, garagem, 10 pavimentos-tipo e rooftop de lazer. 130 apartamentos de 2 e 3 dormitórios.\",\"pos\":[78,34,52],\"target\":[5,19,-2],\"fov\":34,\"duration\":2.6},{\"id\":\"s2\",\"eyebrow\":\"Chegada\",\"title\":\"Pilotis e hall de vidro\",\"text\":\"O acesso pela Rua Guilherme Morsch passa sob o balanço da torre, entre pilares esculturais, até o hall envidraçado.\",\"pos\":[56,2.2,-7.3],\"target\":[26,7,-9.3],\"fov\":46,\"duration\":2.8},{\"id\":\"s3\",\"eyebrow\":\"Fachada\",\"title\":\"Sacadas que mudam a cada andar\",\"text\":\"Sacadas com guarda-corpo de vidro e floreiras se alternam entre os pavimentos, ao lado da lâmina com o nome Monet.\",\"pos\":[66,20,1.7],\"target\":[27,25,-8.3],\"fov\":38,\"duration\":2.8},{\"id\":\"s4\",\"eyebrow\":\"Rooftop\",\"title\":\"Lazer no último pavimento\",\"text\":\"O 13º pavimento reúne piscina, gourmet, fitness, salão de festas, kids, coworking, espaço zen, playground e pet place.\",\"pos\":[42,52,11.7],\"target\":[4,37,-9.3],\"fov\":40,\"duration\":3.2},{\"id\":\"s5\",\"eyebrow\":\"Piscina\",\"title\":\"Raia com vista\",\"text\":\"Deck elevado em porcelanato amadeirado, raia junto ao guarda-corpo de vidro e jardins verticais.\",\"pos\":[2.5,40.2,-13.6],\"target\":[-20,39,-12.7],\"fov\":52,\"duration\":3.4},{\"id\":\"s6\",\"eyebrow\":\"Bem-estar\",\"title\":\"Espaço Zen\",\"text\":\"Pergolado em grelha metálica, muxarabi voltado para a piscina, piso em pedra e tropicais.\",\"pos\":[-34.19,45.53,-20.1],\"target\":[-4.41,25.45,-5.54],\"fov\":40,\"duration\":2.6},{\"id\":\"s7\",\"eyebrow\":\"Encontro\",\"title\":\"Gourmet sob o pergolado\",\"text\":\"Churrasqueira em pedra, bancada com cuba, mesas em madeira e floreiras tropicais sob a cobertura de vidro.\",\"pos\":[-0.15,40.18,-0.23],\"target\":[-4.5,39.2,-6.9],\"fov\":60,\"duration\":2.8},{\"id\":\"s8\",\"eyebrow\":\"Rooftop completo\",\"title\":\"Um clube no topo\",\"text\":\"Playground, pet place, lounges e floreiras contornando todo o perímetro.\",\"pos\":[30,66,23.7],\"target\":[-2,38,-7.3],\"fov\":40,\"duration\":3.2},{\"id\":\"s84o6gj\",\"eyebrow\":\"Salão de festas\",\"title\":\"Salão com sacada.\",\"text\":\"Salão de festas com copa e fogão, lareira e TV.\",\"pos\":[19.15,57.79,26.76],\"target\":[-9,40.53,16.01],\"fov\":34,\"duration\":2.6},{\"id\":\"sqmwhtc\",\"eyebrow\":\"Espaço para trabalhar de casa ou atender clientes.\",\"title\":\"Coworking\",\"text\":\"Espaço aconchegante para produzir bons frutos.\",\"pos\":[-44.55,53.21,-12.16],\"target\":[5,19,-2],\"fov\":34,\"duration\":2.6},{\"id\":\"s754u51\",\"eyebrow\":\"Manter a forma\",\"title\":\"Fitness\",\"text\":\"Academia completa com equipamentos de ponta\",\"pos\":[12.74,50.6,1.81],\"target\":[-4.04,44.56,2.16],\"fov\":34,\"duration\":2.6},{\"id\":\"sntoevm\",\"eyebrow\":\"Área Kids para aquela brincadeira\",\"title\":\"Kids\",\"text\":\"Espaço para muita diversão.\",\"pos\":[-45.3,53.59,-1.14],\"target\":[5,19,-2],\"fov\":39,\"duration\":2.6},{\"id\":\"skodt5a\",\"eyebrow\":\"Estacionamento\",\"title\":\"Estacionamento\",\"text\":\"\",\"pos\":[38.05,2.12,5.34],\"target\":[4.67,6.92,-2.97],\"fov\":34,\"duration\":2.6},{\"id\":\"si0hx4j\",\"eyebrow\":\"Hall amplo com pé direito duplo\",\"title\":\"Hall\",\"text\":\"\",\"pos\":[19.02,2.1,-18.15],\"target\":[8.62,0.51,-4.77],\"fov\":40,\"duration\":2.6}],\"hotspots\":[{\"id\":\"h1\",\"category\":\"diferencial\",\"title\":\"Pilotis e hall de vidro\",\"text\":\"Entrada sob o balanço da torre, com pilares inclinados e hall envidraçado.\",\"pos\":[24.5,4.5,-9.3],\"spotId\":\"s2\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-1-imagem-4.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h2\",\"category\":\"diferencial\",\"title\":\"Lâmina Monet\",\"text\":\"Plano vertical que marca a fachada da rua e leva o nome do empreendimento.\",\"pos\":[28.7,12,-13.8],\"spotId\":\"s3\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h3\",\"category\":\"acabamento\",\"title\":\"Sacadas com floreiras\",\"text\":\"Floreiras de concreto com vegetação pendente e forro de madeira sob as sacadas.\",\"pos\":[28.5,20,-5.3],\"spotId\":\"s3\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h4\",\"category\":\"diferencial\",\"title\":\"Piscina com raia\",\"text\":\"Raia ao longo do guarda-corpo de vidro, com deck elevado e escadas em inox.\",\"pos\":[-11.5,38.8,-13.6],\"spotId\":\"s5\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-4-imagem-5.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h5\",\"category\":\"diferencial\",\"title\":\"Espaço gourmet\",\"text\":\"Pergolado com cobertura de vidro, churrasqueira em pedra e bancada com cuba.\",\"pos\":[-2.2,40.5,-6.3],\"spotId\":\"s7\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-5-imagem-6.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h6\",\"category\":\"diferencial\",\"title\":\"Espaço Zen\",\"text\":\"Área de bem-estar com pergolado em grelha, daybeds e cadeira suspensa.\",\"pos\":[-25.5,39.5,-12.8],\"spotId\":\"s6\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-6-imagem-7.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h7\",\"category\":\"diferencial\",\"title\":\"Playground\",\"text\":\"Piso emborrachado, brinquedo e balanço.\",\"pos\":[13.6,39,-9.1],\"spotId\":\"s8\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-7-imagem-8.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h8\",\"category\":\"diferencial\",\"title\":\"Pet place\",\"text\":\"Grama sintética com gradil, para os pets brincarem com segurança.\",\"pos\":[20.6,39,-9.2],\"spotId\":\"s8\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-8-imagem-9.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h9\",\"category\":\"diferencial\",\"title\":\"Acesso PCD ao deck\",\"text\":\"Elevador de plataforma em vidro ao lado da escada do deck.\",\"pos\":[1.15,39.6,-10.25],\"spotId\":\"s7\",\"nearOnly\":true,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h10\",\"category\":\"acabamento\",\"title\":\"Pedra canjiquinha\",\"text\":\"Revestimento em pedra natural nos pilares e na churrasqueira do gourmet.\",\"pos\":[-6.15,40.2,-6.3],\"spotId\":\"s7\",\"nearOnly\":true,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h11\",\"category\":\"entorno\",\"title\":\"Rua Guilherme Morsch, 116\",\"text\":\"Acesso principal do empreendimento, no Centro de Canoas/RS.\",\"pos\":[38,1.2,5.7],\"spotId\":\"s2\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hclrnxx\",\"category\":\"diferencial\",\"title\":\"Salão de festas\",\"text\":\"Salão de festas com copa e fogão, lareira e TV.\",\"pos\":[-15.18,41.6,12.52],\"spotId\":\"s84o6gj\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-12-imagem-10.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hezdlsj\",\"category\":\"diferencial\",\"title\":\"Coroworking\",\"text\":\"Espaço para trabalhar de casa ou atender clientes.\",\"pos\":[-23.04,40.9,-7.14],\"spotId\":\"sqmwhtc\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-13-imagem-11.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hqdtnr0\",\"category\":\"diferencial\",\"title\":\"Fitness\",\"text\":\"Academia para manter a mente e corpo em forma.\",\"pos\":[-15.44,41.6,2.39],\"spotId\":\"s754u51\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-14-imagem-12.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hwupocg\",\"category\":\"diferencial\",\"title\":\"Kids\",\"text\":\"Espaço para os pequenos brincarem.\",\"pos\":[-24.67,41.6,-0.04],\"spotId\":\"sntoevm\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-15-imagem-13.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hu6b38d\",\"category\":\"diferencial\",\"title\":\"Estacionamento Coberto\",\"text\":\"Espera para carregador para carro elétrico.\",\"pos\":[13.6,1.1,-0.83],\"spotId\":\"skodt5a\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-16-imagem-14.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h3wkply\",\"category\":\"diferencial\",\"title\":\"Hall principal\",\"text\":\"\",\"pos\":[13.4,1.62,-10.08],\"spotId\":\"s2\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-17-imagem-15.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"}]}",
-        "defaultModel": "assets/files/hero-blend-modelo-3d-3.glb",
-        "eyebrow": "MONET · BOLD INC.",
-        "headline": "More no Centro de Canoas piscina no rooftop e vista para cidade",
-        "subheadline": "Apartamentos de 2 e 3 dormitórios, de 48 a 82 m², todos com churrasqueira e vaga. Explore o prédio em 3D e venha conhecer de perto",
-        "ctaLabel": "Garanta sua visita",
-        "ctaUrl": "#contato",
-        "poster": "assets/images/hero-blend-poster-1.jpg",
-        "posterAlt": "Fachada do Monet, Bold Inc., em Canoas/RS",
-        "idleSpin": true,
-        "idleSeconds": 5,
-        "orbitSeconds": 50,
-        "showRoute": true,
-        "flySeconds": 2.6,
-        "showHotspots": true,
-        "parallaxStep": 110,
-        "unitsClickable": true,
-        "unitCtaLabel": "Quero este apartamento",
-        "unitCtaUrl": "#contato",
-        "heightDesktop": 820,
-        "heightMobile": 680,
-        "overlayOpacity": 38,
-        "accentColor": "#ffffff",
+        "brandText": "Monet",
+        "brandHighlight": "Bold Inc.",
+        "brandLink": "#inicio",
+        "menuItems": "O Monet|#conheca\nPlantas|#plantas\nInfraestrutura|#infra\nGaleria|#galeria\nTour 360°|#tour360\nLocalização|#localizacao\nAgendar visita|#contato",
+        "ctaLastItem": true,
+        "position": "topo",
+        "topOffset": 0,
+        "horizontalMargin": 0,
+        "maxWidth": 1280,
+        "menuHeight": 57,
+        "menuHeightScrolled": 64,
+        "mobileBreakpoint": 768,
+        "backgroundColor": "#000000",
+        "backgroundScrolled": "#ffffff",
+        "mobileBackground": "#0a1628",
         "textColor": "#ffffff",
-        "skyTop": "#caddf2",
-        "skyBottom": "#008cff",
-        "exposure": 0.5,
-        "quality": "alta",
-        "skyImage": "assets/images/hero-blend-skyimage-2.jpg",
-        "aoIntensity": 1.5,
-        "pinColorMode": "personalizada",
-        "pinColor": "#ffdd00",
-        "pinEffect": "pulso",
-        "pinSize": "normal",
-        "idleMode": "passeio",
-        "tourSeconds": 20,
-        "secondaryEnabled": false,
-        "secondaryLabel": "Falar no WhatsApp",
-        "secondaryUrl": "https://wa.me/5551998111078",
-        "secondaryStyle": "contorno"
+        "accentColor": "#ffc400",
+        "borderColor": "#ffc400",
+        "overlayOpacity": 82,
+        "scrolledOpacity": 98,
+        "blur": 16,
+        "borderRadius": 0,
+        "shadowStrength": 30,
+        "fontFamily": "Perfil do projeto",
+        "customFont": "",
+        "brandSize": 26,
+        "linkSize": 15,
+        "fontWeight": "600",
+        "linkGap": 24,
+        "scrollEffect": "compactar e solidificar",
+        "scrollThreshold": 30,
+        "hoverEffect": "linha e elevação",
+        "smoothScroll": true,
+        "closeOnClick": true
       },
       "settings": {
         "visible": true,
@@ -188,7 +181,7 @@
         "hideDesktop": false,
         "transition": "default",
         "cssClass": "",
-        "anchorId": "inicio",
+        "anchorId": "",
         "style": {
           "enabled": false,
           "panelOpen": false,
@@ -244,6 +237,420 @@
           "angle": 135,
           "image": "",
           "imageMode": "static"
+        }
+      }
+    },
+    {
+      "id": "hero-blend-1797990800486-qp2jw",
+      "type": "hero-blend",
+      "props": {
+        "mode": "hero",
+        "blendConfig": "{\"format\":\"ImobifyHeroBlend\",\"version\":1,\"model\":\"assets/files/hero-blend-modelo-3d-3.glb\",\"modelName\":\"Monet_Bold_v9.D_otimizado.glb\",\"sunAzimuth\":118,\"sunElevation\":38,\"view\":{\"pos\":[78,34,52],\"target\":[5,19,-2],\"fov\":34},\"spots\":[{\"id\":\"s1\",\"eyebrow\":\"Bold Inc. · Canoas/RS\",\"title\":\"Monet\",\"text\":\"Térreo com pilotis, garagem, 10 pavimentos-tipo e rooftop de lazer. 130 apartamentos de 2 e 3 dormitórios.\",\"pos\":[78,34,52],\"target\":[5,19,-2],\"fov\":34,\"duration\":2.6},{\"id\":\"s2\",\"eyebrow\":\"Chegada\",\"title\":\"Pilotis e hall de vidro\",\"text\":\"O acesso pela Rua Guilherme Morsch passa sob o balanço da torre, entre pilares esculturais, até o hall envidraçado.\",\"pos\":[56,2.2,-7.3],\"target\":[26,7,-9.3],\"fov\":46,\"duration\":2.8},{\"id\":\"s3\",\"eyebrow\":\"Fachada\",\"title\":\"Sacadas que mudam a cada andar\",\"text\":\"Sacadas com guarda-corpo de vidro e floreiras se alternam entre os pavimentos, ao lado da lâmina com o nome Monet.\",\"pos\":[66,20,1.7],\"target\":[27,25,-8.3],\"fov\":38,\"duration\":2.8},{\"id\":\"s4\",\"eyebrow\":\"Rooftop\",\"title\":\"Lazer no último pavimento\",\"text\":\"O 13º pavimento reúne piscina, gourmet, fitness, salão de festas, kids, coworking, espaço zen, playground e pet place.\",\"pos\":[42,52,11.7],\"target\":[4,37,-9.3],\"fov\":40,\"duration\":3.2},{\"id\":\"s5\",\"eyebrow\":\"Piscina\",\"title\":\"Raia com vista\",\"text\":\"Deck elevado em porcelanato amadeirado, raia junto ao guarda-corpo de vidro e jardins verticais.\",\"pos\":[2.5,40.2,-13.6],\"target\":[-20,39,-12.7],\"fov\":52,\"duration\":3.4},{\"id\":\"s6\",\"eyebrow\":\"Bem-estar\",\"title\":\"Espaço Zen\",\"text\":\"Pergolado em grelha metálica, muxarabi voltado para a piscina, piso em pedra e tropicais.\",\"pos\":[-47.38,49.75,-25.63],\"target\":[-7.6,27.72,1.05],\"fov\":40,\"duration\":2.6},{\"id\":\"s7\",\"eyebrow\":\"Encontro\",\"title\":\"Gourmet sob o pergolado\",\"text\":\"Churrasqueira em pedra, bancada com cuba, mesas em madeira e floreiras tropicais sob a cobertura de vidro.\",\"pos\":[-1.62,43.42,7.87],\"target\":[-4.5,39.2,-6.9],\"fov\":60,\"duration\":2.8},{\"id\":\"s8\",\"eyebrow\":\"Rooftop completo\",\"title\":\"Um clube no topo\",\"text\":\"Playground, pet place, lounges e floreiras contornando todo o perímetro.\",\"pos\":[50.78,57.54,48.59],\"target\":[-2,38,-7.3],\"fov\":40,\"duration\":3.2},{\"id\":\"s84o6gj\",\"eyebrow\":\"Salão de festas\",\"title\":\"Salão com sacada.\",\"text\":\"Salão de festas com copa e fogão, lareira e TV.\",\"pos\":[25.56,61.72,29.21],\"target\":[-9,40.53,16.01],\"fov\":34,\"duration\":2.6},{\"id\":\"sqmwhtc\",\"eyebrow\":\"Espaço para trabalhar de casa ou atender clientes.\",\"title\":\"Coworking\",\"text\":\"Espaço aconchegante para produzir bons frutos.\",\"pos\":[-59.04,63.21,-15.13],\"target\":[5,19,-2],\"fov\":34,\"duration\":2.6},{\"id\":\"s754u51\",\"eyebrow\":\"Manter a forma\",\"title\":\"Fitness\",\"text\":\"Academia completa com equipamentos de ponta\",\"pos\":[32.47,51.32,5.09],\"target\":[-1.94,38.94,5.8],\"fov\":34,\"duration\":2.6},{\"id\":\"sntoevm\",\"eyebrow\":\"Área Kids para aquela brincadeira\",\"title\":\"Kids\",\"text\":\"Espaço para muita diversão.\",\"pos\":[-60.01,63.7,-0.89],\"target\":[5,19,-2],\"fov\":39,\"duration\":2.6},{\"id\":\"skodt5a\",\"eyebrow\":\"Estacionamento\",\"title\":\"Estacionamento\",\"text\":\"\",\"pos\":[38.05,2.12,5.34],\"target\":[4.67,6.92,-2.97],\"fov\":34,\"duration\":2.6},{\"id\":\"si0hx4j\",\"eyebrow\":\"Hall amplo com pé direito duplo\",\"title\":\"Hall\",\"text\":\"\",\"pos\":[40.21,4.71,-33.45],\"target\":[8.97,1.67,-4.27],\"fov\":40,\"duration\":2.6}],\"hotspots\":[{\"id\":\"h1\",\"category\":\"diferencial\",\"title\":\"Pilotis e hall de vidro\",\"text\":\"Entrada sob o balanço da torre, com pilares inclinados e hall envidraçado.\",\"pos\":[24.5,4.5,-9.3],\"spotId\":\"s2\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-1-imagem-4.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h2\",\"category\":\"diferencial\",\"title\":\"Lâmina Monet\",\"text\":\"Plano vertical que marca a fachada da rua e leva o nome do empreendimento.\",\"pos\":[28.7,12,-13.8],\"spotId\":\"s3\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h3\",\"category\":\"acabamento\",\"title\":\"Sacadas com floreiras\",\"text\":\"Floreiras de concreto com vegetação pendente e forro de madeira sob as sacadas.\",\"pos\":[28.5,20,-5.3],\"spotId\":\"s3\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h4\",\"category\":\"diferencial\",\"title\":\"Piscina com raia\",\"text\":\"Raia ao longo do guarda-corpo de vidro, com deck elevado e escadas em inox.\",\"pos\":[-11.5,38.8,-13.6],\"spotId\":\"s5\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-4-imagem-5.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h5\",\"category\":\"diferencial\",\"title\":\"Espaço gourmet\",\"text\":\"Pergolado com cobertura de vidro, churrasqueira em pedra e bancada com cuba.\",\"pos\":[-2.2,40.5,-6.3],\"spotId\":\"s7\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-5-imagem-6.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h6\",\"category\":\"diferencial\",\"title\":\"Espaço Zen\",\"text\":\"Área de bem-estar com pergolado em grelha, daybeds e cadeira suspensa.\",\"pos\":[-25.5,39.5,-12.8],\"spotId\":\"s6\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-6-imagem-7.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h7\",\"category\":\"diferencial\",\"title\":\"Playground\",\"text\":\"Piso emborrachado, brinquedo e balanço.\",\"pos\":[13.6,39,-9.1],\"spotId\":\"s8\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-7-imagem-8.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h8\",\"category\":\"diferencial\",\"title\":\"Pet place\",\"text\":\"Grama sintética com gradil, para os pets brincarem com segurança.\",\"pos\":[20.6,39,-9.2],\"spotId\":\"s8\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-8-imagem-9.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h9\",\"category\":\"diferencial\",\"title\":\"Acesso PCD ao deck\",\"text\":\"Elevador de plataforma em vidro ao lado da escada do deck.\",\"pos\":[1.15,39.6,-10.25],\"spotId\":\"s7\",\"nearOnly\":true,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h10\",\"category\":\"acabamento\",\"title\":\"Pedra canjiquinha\",\"text\":\"Revestimento em pedra natural nos pilares e na churrasqueira do gourmet.\",\"pos\":[-6.15,40.2,-6.3],\"spotId\":\"s7\",\"nearOnly\":true,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h11\",\"category\":\"entorno\",\"title\":\"Rua Guilherme Morsch, 116\",\"text\":\"Acesso principal do empreendimento, no Centro de Canoas/RS.\",\"pos\":[38,1.2,5.7],\"spotId\":\"s2\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hclrnxx\",\"category\":\"diferencial\",\"title\":\"Salão de festas\",\"text\":\"Salão de festas com copa e fogão, lareira e TV.\",\"pos\":[-15.18,41.6,12.52],\"spotId\":\"s84o6gj\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-12-imagem-10.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hezdlsj\",\"category\":\"diferencial\",\"title\":\"Coroworking\",\"text\":\"Espaço para trabalhar de casa ou atender clientes.\",\"pos\":[-23.04,40.9,-7.14],\"spotId\":\"sqmwhtc\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-13-imagem-11.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hqdtnr0\",\"category\":\"diferencial\",\"title\":\"Fitness\",\"text\":\"Academia para manter a mente e corpo em forma.\",\"pos\":[-15.44,41.6,2.39],\"spotId\":\"s754u51\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-14-imagem-12.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hwupocg\",\"category\":\"diferencial\",\"title\":\"Kids\",\"text\":\"Espaço para os pequenos brincarem.\",\"pos\":[-24.67,41.6,-0.04],\"spotId\":\"sntoevm\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-15-imagem-13.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"hu6b38d\",\"category\":\"diferencial\",\"title\":\"Estacionamento Coberto\",\"text\":\"Espera para carregador para carro elétrico.\",\"pos\":[13.6,1.1,-0.83],\"spotId\":\"skodt5a\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-16-imagem-14.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"},{\"id\":\"h3wkply\",\"category\":\"diferencial\",\"title\":\"Hall principal\",\"text\":\"\",\"pos\":[13.4,1.62,-10.08],\"spotId\":\"s2\",\"nearOnly\":false,\"nearDistance\":30,\"image\":\"assets/images/hero-blend-ponto-17-imagem-15.jpg\",\"linkLabel\":\"\",\"linkUrl\":\"\"}]}",
+        "defaultModel": "assets/files/hero-blend-modelo-3d-3.glb",
+        "eyebrow": "MONET · BOLD INC.",
+        "headline": "More no Centro de Canoas piscina no rooftop e vista para cidade",
+        "subheadline": "Apartamentos de 2 e 3 dormitórios, de 48 a 82 m², todos com churrasqueira e vaga. Explore o prédio em 3D e venha conhecer de perto",
+        "ctaLabel": "Garanta sua visita",
+        "ctaUrl": "#contato",
+        "poster": "assets/images/hero-blend-poster-1.jpg",
+        "posterAlt": "Fachada do Monet, Bold Inc., em Canoas/RS",
+        "idleSpin": true,
+        "idleSeconds": 5,
+        "orbitSeconds": 35,
+        "showRoute": true,
+        "flySeconds": 2.6,
+        "showHotspots": true,
+        "parallaxStep": 110,
+        "unitsClickable": false,
+        "unitCtaLabel": "Quero este apartamento",
+        "unitCtaUrl": "#contato",
+        "heightDesktop": 820,
+        "heightMobile": 680,
+        "overlayOpacity": 38,
+        "accentColor": "#ffffff",
+        "textColor": "#ffffff",
+        "skyTop": "#caddf2",
+        "skyBottom": "#008cff",
+        "exposure": 0.5,
+        "quality": "auto",
+        "skyImage": "assets/images/hero-blend-skyimage-2.jpg",
+        "aoIntensity": 1.5,
+        "pinColorMode": "personalizada",
+        "pinColor": "#ffdd00",
+        "pinEffect": "farol",
+        "pinSize": "normal",
+        "idleMode": "passeio",
+        "tourSeconds": 20,
+        "secondaryEnabled": false,
+        "secondaryLabel": "Falar no WhatsApp",
+        "secondaryUrl": "https://wa.me/5551998111078",
+        "secondaryStyle": "contorno"
+      },
+      "settings": {
+        "visible": true,
+        "active": true,
+        "hideMobile": false,
+        "hideDesktop": false,
+        "transition": "default",
+        "cssClass": "",
+        "anchorId": "inicio",
+        "style": {
+          "enabled": true,
+          "panelOpen": false,
+          "backgroundMode": "inherit",
+          "backgroundColor": "#ffffff",
+          "backgroundColor2": "#101318",
+          "gradientAngle": 135,
+          "primaryMode": "inherit",
+          "primaryColor": "#d7ff3f",
+          "accentMode": "inherit",
+          "accentColor": "#7ca1ff",
+          "actionBackgroundMode": "custom",
+          "actionBackgroundColor": "#ff9900",
+          "actionTextMode": "auto",
+          "actionTextColor": "#101318",
+          "headingColorMode": "auto",
+          "headingColor": "#101318",
+          "bodyColorMode": "auto",
+          "bodyColor": "#30383d",
+          "eyebrowColorMode": "auto",
+          "eyebrowColor": "#d7ff3f",
+          "headingFont": "inherit",
+          "bodyFont": "inherit",
+          "headingWeight": "inherit",
+          "headingTracking": "inherit",
+          "headingAlign": "inherit",
+          "headingAlignMobile": "inherit",
+          "bodySize": "inherit",
+          "bodyLineHeight": "inherit",
+          "bodyAlign": "inherit",
+          "bodyAlignMobile": "inherit",
+          "bodyLineFit": "inherit",
+          "eyebrowAlign": "heading",
+          "blockPosition": "auto",
+          "textMeasure": "inherit",
+          "justifyHyphens": "auto",
+          "titleEffect": "inherit",
+          "titleEffectColor": "#000000",
+          "titleEffectStrength": 62,
+          "bodyEffect": "inherit",
+          "bodyEffectColor": "#000000",
+          "bodyEffectStrength": 36,
+          "paddingMode": "custom",
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "background": {
+          "enabled": false,
+          "type": "color",
+          "colorMode": "solid",
+          "color1": "#ffffff",
+          "color2": "#101318",
+          "angle": 135,
+          "image": "",
+          "imageMode": "static"
+        },
+        "elementMotion": {
+          "baseDelayMs": 180,
+          "staggerMs": 165,
+          "scrollMode": "entrance",
+          "choreographyId": "architecture",
+          "items": {
+            "0": {
+              "preset": "none",
+              "durationMs": 950,
+              "delayMs": 0,
+              "order": 1,
+              "intensity": "soft"
+            },
+            "1": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 2,
+              "intensity": "soft"
+            },
+            "2": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 3,
+              "intensity": "soft"
+            },
+            "3": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 4,
+              "intensity": "soft"
+            },
+            "4": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 5,
+              "intensity": "soft"
+            },
+            "5": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 6,
+              "intensity": "soft"
+            },
+            "6": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 7,
+              "intensity": "soft"
+            },
+            "7": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 8,
+              "intensity": "soft"
+            },
+            "8": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 9,
+              "intensity": "soft"
+            },
+            "9": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 10,
+              "intensity": "soft"
+            },
+            "10": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 11,
+              "intensity": "soft"
+            },
+            "11": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 12,
+              "intensity": "soft"
+            },
+            "12": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 13,
+              "intensity": "soft"
+            },
+            "13": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 14,
+              "intensity": "soft"
+            },
+            "14": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 15,
+              "intensity": "soft"
+            },
+            "15": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 16,
+              "intensity": "soft"
+            },
+            "16": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 17,
+              "intensity": "soft"
+            },
+            "17": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 18,
+              "intensity": "soft"
+            },
+            "18": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 19,
+              "intensity": "soft"
+            },
+            "19": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 20,
+              "intensity": "soft"
+            },
+            "20": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 21,
+              "intensity": "soft"
+            },
+            "21": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 22,
+              "intensity": "soft"
+            },
+            "22": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 23,
+              "intensity": "soft"
+            },
+            "23": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 24,
+              "intensity": "soft"
+            },
+            "24": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 25,
+              "intensity": "soft"
+            },
+            "25": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 26,
+              "intensity": "soft"
+            },
+            "26": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 27,
+              "intensity": "soft"
+            },
+            "27": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 28,
+              "intensity": "soft"
+            },
+            "28": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 29,
+              "intensity": "soft"
+            },
+            "29": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 30,
+              "intensity": "soft"
+            },
+            "30": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 31,
+              "intensity": "soft"
+            },
+            "31": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 32,
+              "intensity": "soft"
+            },
+            "32": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 33,
+              "intensity": "soft"
+            },
+            "33": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 34,
+              "intensity": "soft"
+            },
+            "34": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 35,
+              "intensity": "soft"
+            },
+            "35": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 36,
+              "intensity": "soft"
+            },
+            "36": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 37,
+              "intensity": "soft"
+            },
+            "37": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 38,
+              "intensity": "soft"
+            },
+            "38": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 39,
+              "intensity": "soft"
+            },
+            "39": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 40,
+              "intensity": "soft"
+            },
+            "40": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 41,
+              "intensity": "soft"
+            },
+            "41": {
+              "preset": "none",
+              "durationMs": 730,
+              "delayMs": 80,
+              "order": 42,
+              "intensity": "soft"
+            }
+          }
         }
       }
     },
@@ -689,7 +1096,7 @@
           "primaryColor": "#d7ff3f",
           "accentMode": "inherit",
           "accentColor": "#7ca1ff",
-          "actionBackgroundMode": "auto",
+          "actionBackgroundMode": "custom",
           "actionBackgroundColor": "#d7ff3f",
           "actionTextMode": "auto",
           "actionTextColor": "#101318",
@@ -1350,111 +1757,6 @@
       }
     },
     {
-      "id": "menu-fixo-adaptavel-pro-1798325972922-4sih4",
-      "type": "menu-fixo-adaptavel-pro",
-      "props": {
-        "brandText": "Monet",
-        "brandHighlight": "Bold Inc.",
-        "brandLink": "#inicio",
-        "menuItems": "O Monet|#conheca\nPlantas|#plantas\nInfraestrutura|#infra\nGaleria|#galeria\nTour 360°|#tour360\nLocalização|#localizacao\nAgendar visita|#contato",
-        "ctaLastItem": true,
-        "position": "topo",
-        "topOffset": 0,
-        "horizontalMargin": 0,
-        "maxWidth": 1280,
-        "menuHeight": 76,
-        "menuHeightScrolled": 64,
-        "mobileBreakpoint": 768,
-        "backgroundColor": "#0a1628",
-        "backgroundScrolled": "#060f1c",
-        "mobileBackground": "#0a1628",
-        "textColor": "#ffffff",
-        "accentColor": "#d4af37",
-        "borderColor": "#d4af37",
-        "overlayOpacity": 82,
-        "scrolledOpacity": 98,
-        "blur": 16,
-        "borderRadius": 0,
-        "shadowStrength": 30,
-        "fontFamily": "Perfil do projeto",
-        "customFont": "",
-        "brandSize": 26,
-        "linkSize": 15,
-        "fontWeight": "600",
-        "linkGap": 24,
-        "scrollEffect": "compactar e solidificar",
-        "scrollThreshold": 30,
-        "hoverEffect": "linha e elevação",
-        "smoothScroll": true,
-        "closeOnClick": true
-      },
-      "settings": {
-        "visible": true,
-        "active": true,
-        "hideMobile": false,
-        "hideDesktop": false,
-        "transition": "default",
-        "cssClass": "",
-        "anchorId": "",
-        "style": {
-          "enabled": false,
-          "panelOpen": false,
-          "backgroundMode": "inherit",
-          "backgroundColor": "#ffffff",
-          "backgroundColor2": "#101318",
-          "gradientAngle": 135,
-          "primaryMode": "inherit",
-          "primaryColor": "#d7ff3f",
-          "accentMode": "inherit",
-          "accentColor": "#7ca1ff",
-          "actionBackgroundMode": "auto",
-          "actionBackgroundColor": "#d7ff3f",
-          "actionTextMode": "auto",
-          "actionTextColor": "#101318",
-          "headingColorMode": "auto",
-          "headingColor": "#101318",
-          "bodyColorMode": "auto",
-          "bodyColor": "#30383d",
-          "eyebrowColorMode": "auto",
-          "eyebrowColor": "#d7ff3f",
-          "headingFont": "inherit",
-          "bodyFont": "inherit",
-          "headingWeight": "inherit",
-          "headingTracking": "inherit",
-          "headingAlign": "inherit",
-          "headingAlignMobile": "inherit",
-          "bodySize": "inherit",
-          "bodyLineHeight": "inherit",
-          "bodyAlign": "inherit",
-          "bodyAlignMobile": "inherit",
-          "bodyLineFit": "inherit",
-          "eyebrowAlign": "heading",
-          "blockPosition": "auto",
-          "textMeasure": "inherit",
-          "justifyHyphens": "auto",
-          "titleEffect": "inherit",
-          "titleEffectColor": "#000000",
-          "titleEffectStrength": 62,
-          "bodyEffect": "inherit",
-          "bodyEffectColor": "#000000",
-          "bodyEffectStrength": 36,
-          "paddingMode": "inherit",
-          "paddingTop": 96,
-          "paddingBottom": 96
-        },
-        "background": {
-          "enabled": false,
-          "type": "color",
-          "colorMode": "solid",
-          "color1": "#ffffff",
-          "color2": "#101318",
-          "angle": 135,
-          "image": "",
-          "imageMode": "static"
-        }
-      }
-    },
-    {
       "id": "footer-1797990786256-sewre",
       "type": "footer",
       "props": {
@@ -1789,6 +2091,6 @@
       }
     }
   ],
-  "selectedSectionId": "beneficios-modal-1798145228452-rth9t",
-  "updatedAt": "2026-12-27T21:12:54.866Z"
+  "selectedSectionId": "hero-blend-1797990800486-qp2jw",
+  "updatedAt": "2026-12-27T22:46:41.990Z"
 }
