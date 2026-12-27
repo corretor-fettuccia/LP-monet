@@ -5427,7 +5427,7 @@
 
 
 /**
- * Hero Blend v1.3.0 — Imobify Studio 7.8.1
+ * Hero Blend v1.3.2 — Imobify Studio 7.8.3
  * Hero 3D imersivo: modelo GLB, giro lento por inatividade, pontos de informação ancorados no modelo,
  * percurso de câmera (voo entre pontos) e modo Parallax 3D conduzido pelo scroll.
  * Motor: three.js r147 (vendor local, carregado antes deste arquivo). Sem CDN, sem WebAssembly.
@@ -5481,6 +5481,139 @@
     };
   }
 
+  // 1.3.2 — Composição mobile (abaixo de 768 px). Só mede e informa medidas ao CSS; não toca em câmera, modelo ou pontos.
+  // Roda mesmo sem WebGL, porque o texto, o botão e o WhatsApp continuam na tela.
+  function setupMobileLayout(root) {
+    const mq = window.matchMedia ? window.matchMedia('(max-width: 767.98px)') : null;
+    const stage = root.querySelector('.ihb-stage');
+    if (!mq || !stage) return () => {};
+    const html = document.documentElement, GAP = 16;
+    const $ = (s) => root.querySelector(s);
+    const set = (name, value) => { if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value); };
+    const box = (el) => {
+      if (!el || el.hidden) return null;
+      const r = el.getBoundingClientRect();
+      return r.width && r.height ? r : null;
+    };
+    let queued = 0, ended = false, lift = 0, widget = null;
+
+    // Altura do cabeçalho fixo que cobre o topo do hero (zero quando o menu fica antes dele ou embaixo).
+    function headerCover() {
+      if (window.scrollY > 4) return null;   // o menu compacta ao rolar; vale a medida do topo da página
+      const top = stage.getBoundingClientRect().top;
+      let cover = 0;
+      document.querySelectorAll('nav,header').forEach((el) => {
+        if (root.contains(el)) return;
+        const pos = getComputedStyle(el).position;
+        if (pos !== 'fixed' && pos !== 'sticky' && pos !== 'absolute') return;
+        const r = box(el);
+        if (r && r.top <= top + 24 && r.height < 160 && r.width > window.innerWidth * 0.5) cover = Math.max(cover, r.bottom - top);
+      });
+      return Math.max(0, Math.round(cover));
+    }
+
+    // WhatsApp flutuante: sobe só o necessário para ficar a 16 px do que estiver no caminho.
+    function liftFloating() {
+      if (!widget || !widget.isConnected) widget = document.querySelector('body > .iwfp-widget');
+      const button = widget && widget.querySelector('.iwfp-button');
+      if (!button) return;
+      let next = 0;
+      const area = box(stage);
+      if (/^bottom/.test(widget.dataset.corner || '') && area && area.bottom > 0 && area.top < window.innerHeight) {
+        const w = button.offsetWidth, h = button.offsetHeight, cs = getComputedStyle(widget);
+        const rest = window.innerHeight - (parseFloat(cs.bottom) || 0) - h;
+        const left = widget.dataset.corner === 'bottom-left' ? (parseFloat(cs.left) || 0) : html.clientWidth - (parseFloat(cs.right) || 0) - w;
+        const open = root.classList.contains('has-card') || root.classList.contains('has-banner');
+        const blocks = [$('.ihb-route'), $('.ihb-card'), $('.ihb-banner')];
+        if (!open) blocks.push($('.ihb-cta'), $('.ihb-second'));
+        const rects = blocks.map(box).filter((r) => r && r.left < left + w + 8 && r.right > left - 8);
+        for (let pass = 0; pass < 6; pass++) {
+          const hit = rects.find((r) => rest - next < r.bottom + GAP - 0.5 && rest - next + h > r.top - GAP + 0.5);
+          if (!hit) break;
+          next = Math.ceil(rest + h + GAP - hit.top);
+        }
+        if (rest - next < Math.max(0, area.top) + 60) next = 0;   // sem lugar útil: volta à posição original
+      }
+      if (next === lift) return;
+      const jump = Math.abs(next - lift) > 30;
+      lift = next;
+      html.style.setProperty('--ihb-float-lift', next + 'px');
+      if (jump) { widget.classList.remove('ihb-float-swap'); void widget.offsetWidth; widget.classList.add('ihb-float-swap'); }
+    }
+
+    function clear() {
+      ['--ihb-top', '--ihb-bar', '--ihb-need'].forEach((n) => root.style.removeProperty(n));
+      html.style.removeProperty('--ihb-float-lift'); html.classList.remove('ihb-mobile');
+      if (widget) widget.classList.remove('ihb-float-swap');
+      lift = 0;
+    }
+    function sync() {
+      queued = 0;
+      if (ended) return;
+      if (!mq.matches) { if (html.classList.contains('ihb-mobile')) clear(); return; }
+      html.classList.add('ihb-mobile');
+      if (!root.classList.contains('ihb--parallax')) {
+        const cover = headerCover();
+        if (cover !== null) set('--ihb-top', cover + 'px');
+        const route = $('.ihb-route'), copy = $('.ihb-copy');
+        const bar = route && !route.hidden ? route.offsetHeight : 0;
+        set('--ihb-bar', bar + 'px');
+        const top = parseFloat(root.style.getPropertyValue('--ihb-top')) || 0;
+        // cabeçalho + faixa de instruções + respiro do 3D + texto + barra
+        if (copy) set('--ihb-need', Math.ceil(top + 64 + 24 + copy.offsetHeight + GAP + bar + 10) + 'px');
+      }
+      liftFloating();
+    }
+    // Botão do hero que leva a uma seção da página: as seções do caminho só ganham a altura real ao aparecer,
+    // e a rolagem passava do destino. Quando ela para, confere e realinha. Um toque do visitante cancela.
+    let settle = 0;
+    const stopSettle = () => { clearInterval(settle); settle = 0; };
+    const onAnchor = (e) => {
+      const link = e.target.closest && e.target.closest('.ihb-copy a[href^="#"],.ihb-card a[href^="#"]');
+      if (!link || !mq.matches) return;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target) return;
+      stopSettle();
+      const from = window.scrollY;
+      let last = from, still = 0, tries = 0, ticks = 0;
+      settle = setInterval(() => {
+        const y = window.scrollY;
+        still = Math.abs(y - last) < 1 ? still + 1 : 0; last = y;
+        if (++ticks > 100 || tries > 8) { stopSettle(); return; }
+        if (still < 2 || (y === from && ticks < 8)) return;
+        target.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+        tries++;
+        if (Math.abs(window.scrollY - y) < 2) { stopSettle(); return; }
+        last = window.scrollY; still = 0;
+      }, 100);
+    };
+    root.addEventListener('click', onAnchor);
+    window.addEventListener('touchstart', stopSettle, { passive: true });
+    window.addEventListener('wheel', stopSettle, { passive: true });
+    const queue = () => { if (!queued && !ended) queued = requestAnimationFrame(sync); };
+    const onScroll = () => { if (mq.matches) queue(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', queue);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', queue);
+    if (mq.addEventListener) mq.addEventListener('change', queue);
+    const ro = window.ResizeObserver ? new ResizeObserver(queue) : null;
+    if (ro) [stage, $('.ihb-copy'), $('.ihb-route'), $('.ihb-card'), $('.ihb-banner')].forEach((el) => el && ro.observe(el));
+    const mo = new MutationObserver(queue);
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    if (document.readyState !== 'complete') window.addEventListener('load', queue, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+    sync();
+    return () => {
+      ended = true; cancelAnimationFrame(queued);
+      stopSettle(); root.removeEventListener('click', onAnchor);
+      window.removeEventListener('touchstart', stopSettle); window.removeEventListener('wheel', stopSettle);
+      window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', queue);
+      if (window.visualViewport) window.visualViewport.removeEventListener('resize', queue);
+      if (mq.removeEventListener) mq.removeEventListener('change', queue);
+      if (ro) ro.disconnect(); mo.disconnect(); clear();
+    };
+  }
+
   function initialize(root) {
     if (instances.has(root) || root.dataset.ready === '1') return;
     root.dataset.ready = '1';
@@ -5523,6 +5656,7 @@
     };
     if (mode === 'parallax') root.style.setProperty('--ihb-track', Math.max(2, spots.length || 2) * opts.stepVh + 'vh');
 
+    const stopMobileLayout = setupMobileLayout(root);
     const showError = (msg) => { if (errorBox) { errorBox.hidden = false; errorBox.textContent = msg; } if (loader) loader.hidden = true; };
     if (typeof THREE === 'undefined' || !THREE.GLTFLoader) { showError('Motor 3D indisponível nesta página.'); return; }
     const probe = document.createElement('canvas');
@@ -5690,6 +5824,8 @@
         console.warn('[Hero Blend] Falha ao carregar o modelo.', err);
         let sandboxed = false;
         try { sandboxed = window.location.origin === 'null'; } catch (_) { sandboxed = true; }
+        // Projeto antigo aberto no Studio: o Monet deixou de vir no pacote (no site exportado o arquivo tem outro nome).
+        if (/models\/monet\.glb$/.test(url)) { showError('O modelo Monet não vem mais no Studio. Abra o Blend Studio, aba Modelo e cena, e envie o arquivo monet.glb.'); return; }
         showError(sandboxed ? 'Prévia 3D bloqueada nesta janela isolada. No site exportado o modelo carrega normalmente.' : 'Não foi possível carregar o modelo 3D.');
       };
       // Modelos enviados pelo editor ficam como data URL até a exportação. Decodificar
@@ -6099,7 +6235,7 @@
       const onResize = () => resize(); window.addEventListener('resize', onResize); disposers.push(() => window.removeEventListener('resize', onResize));
     }
 
-    const disposers = [];
+    const disposers = [stopMobileLayout];
     // 1.2.0 — a capa vem primeiro: motor 3D e modelo só começam depois dela e do carregamento da página.
     let queued = false;
     function startAfterCover() {
@@ -6182,7 +6318,8 @@
       image:String(item.image || ''),
       fullImage:String(item.fullImage || item.image || ''),
       positionImage:String(item.positionImage || ''),
-      position:String(item.position || '')
+      position:String(item.position || ''),
+      featured:item.featured === true || String(item.featured) === 'true'
     };
   }
   function readPlants(root) {
@@ -6229,6 +6366,51 @@
       (withButton ? '<button class="smart-plant__card-button" type="button" data-design-role="cta" data-smart-plant-open="' + esc(plant.id) + '"><span>' + esc(buttonText || 'Ver planta completa') + '</span></button>' : '') +
       '</div></article>';
   }
+  // 1.7.0 — Plantas em destaque: marcadas no Studio ou, sem marcação, as primeiras da lista.
+  function featuredIds(root, plants) {
+    if (root.dataset.featuredOnly !== 'true') return null;
+    var chosen = plants.filter(function (plant) { return plant.featured; });
+    if (!chosen.length) chosen = plants.slice(0, Math.max(1, parseInt(root.dataset.featuredCount, 10) || 3));
+    return chosen.length < plants.length ? chosen.map(function (plant) { return plant.id; }) : null;
+  }
+  function moreLabel(root, count) {
+    var custom = String(root.dataset.moreButtonText || '').trim();
+    if (custom) return custom.replace(/\{quantidade\}/gi, count);
+    if (isRooms(root)) return count === 1 ? 'Exibir o outro ambiente' : 'Exibir os outros ' + count + ' ambientes';
+    return count === 1 ? 'Exibir a outra planta' : 'Exibir as outras ' + count + ' plantas';
+  }
+  function setupFeatured(root, grid, featured) {
+    var rest = Array.prototype.slice.call(grid.children).slice(featured.length);
+    if (!grid.id) grid.id = 'smart-plant-grid-' + Math.random().toString(36).slice(2, 8);
+    var wrap = document.createElement('div');
+    wrap.className = 'smart-plant__more';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'smart-plant__more-button';
+    button.setAttribute('aria-controls', grid.id);
+    wrap.appendChild(button);
+    grid.insertAdjacentElement('afterend', wrap);
+    function show(open) {
+      rest.forEach(function (card) { card.hidden = !open; });
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Mostrar menos' : moreLabel(root, rest.length);
+    }
+    button.addEventListener('click', function () {
+      var open = button.getAttribute('aria-expanded') !== 'true';
+      var before = button.getBoundingClientRect().top;
+      show(open);
+      if (open) {
+        // Leitor de tela e teclado seguem para a primeira planta revelada, sem mover a página.
+        var next = rest[0].matches('[data-smart-plant-open]') ? rest[0] : rest[0].querySelector('[data-smart-plant-open]');
+        if (next) next.focus({ preventScroll:true });
+      } else {
+        // Ao recolher, o botão continua onde o visitante tocou.
+        grid.scrollLeft = 0;
+        window.scrollBy({ top:button.getBoundingClientRect().top - before, behavior:'instant' });
+      }
+    });
+    show(false);
+  }
   function fillTemplate(template, root, plant) {
     return String(template || '')
       .replace(/\{empreendimento\}/gi, root.dataset.empreendimento || '')
@@ -6258,6 +6440,8 @@
       }
     }
     var plants = readPlants(root);
+    var featured = featuredIds(root, plants);
+    if (featured) plants = plants.filter(function (plant) { return featured.indexOf(plant.id) >= 0; }).concat(plants.filter(function (plant) { return featured.indexOf(plant.id) < 0; }));
     var grid = root.querySelector('[data-smart-plant-grid]');
     var modal = root.querySelector('[data-smart-plant-modal]');
     var active = null;
@@ -6268,6 +6452,7 @@
     var closing = false;
     var magnifierCleanup = null;
     if (grid) grid.innerHTML = plants.map(function (plant, index) { return cardMarkup(plant, index, root.dataset.cardButtonText, root); }).join('');
+    if (grid && featured) setupFeatured(root, grid, featured);
     if (grid && root.dataset.mobileLayout === 'carrossel') { grid.setAttribute('role','region'); grid.setAttribute('aria-label', isRooms(root) ? 'Ambientes: deslize para ver mais' : 'Plantas: deslize para ver mais'); grid.tabIndex = 0; }
     if (grid && root.dataset.showCardButton === 'false') grid.addEventListener('keydown', function (event) { if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-smart-plant-open]')) { event.preventDefault(); event.target.click(); } });
 

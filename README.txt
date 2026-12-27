@@ -1,7 +1,7 @@
-LANDING PAGE COMPILADA — IMOBIFY STUDIO 7.8.1
+LANDING PAGE COMPILADA — IMOBIFY STUDIO 7.8.4
 
 Projeto: Bold - Monet Canoas
-Gerado em: 26/12/2026, 22:11:14
+Gerado em: 27/12/2026, 18:13:23
 
 PUBLICAÇÃO
 Envie todo o conteúdo desta pasta para a raiz do seu serviço de hospedagem, GitHub Pages, Netlify, Vercel ou servidor web. A página é estática e não exige banco de dados.
