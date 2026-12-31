@@ -489,6 +489,171 @@ Agendar visita|#contato</textarea>
 </section>
 
 </main>
+<!-- Monet: mensuração de intenção comercial via GTM existente.
+     Eventos são enviados ao dataLayer; configure as tags GA4 no container.
+     Nenhum dado de formulário ou mensagem de WhatsApp é incluído. -->
+<script>
+(function () {
+  'use strict';
+  if (window.__monetTrackingInstalled || window.__IMOBIFY_EDITOR__) return;
+  window.__monetTrackingInstalled = true;
+  var activePlants = new WeakMap();
+  var observedPositions = new WeakMap();
+  var viewedPositions = new Set();
+  var startedScenes = new WeakSet();
+  var engagedScenes = new WeakSet();
+  var gesture = null;
+
+  function track(name, params) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({event: name, property_name: 'Monet Canoas'}, params || {}));
+  }
+  function sceneParams(slide) {
+    var siblings = slide.parentElement.querySelectorAll('.c360-slide');
+    return {scene_index: Array.prototype.indexOf.call(siblings, slide) + 1,
+      scene_name: slide.getAttribute('aria-label') || 'Ambiente 360'};
+  }
+  function trackTourStart(slide) {
+    if (startedScenes.has(slide)) return;
+    startedScenes.add(slide);
+    track('tour_360_start', sceneParams(slide));
+  }
+  function sourceFor(el) {
+    if (el.closest('.iwfp-widget')) return 'floating_whatsapp';
+    var section = el.closest('[data-plugin]');
+    return section ? section.getAttribute('data-plugin') : 'other';
+  }
+  function isWhatsApp(href) {
+    try {
+      var url = new URL(href, location.href);
+      return (url.protocol === 'https:' && ['wa.me','api.whatsapp.com','web.whatsapp.com'].includes(url.hostname))
+        || url.protocol === 'whatsapp:';
+    } catch (_) { return false; }
+  }
+  function watchPosition(modal, params) {
+    var old = observedPositions.get(modal);
+    if (old) old.disconnect();
+    var image = modal.querySelector('[data-smart-plant-position-image]');
+    if (!image || !image.getAttribute('src') || image.style.display === 'none' || !('IntersectionObserver' in window)) return;
+    if (viewedPositions.has(params.plant_id)) return;
+    var observer = new IntersectionObserver(function(entries) {
+      if (!modal.classList.contains('is-open')) { observer.disconnect(); return; }
+      if (image.complete && image.naturalWidth && entries.some(function(entry) { return entry.isIntersecting && entry.intersectionRatio >= 0.5; })) {
+        if (!viewedPositions.has(params.plant_id)) {
+          viewedPositions.add(params.plant_id);
+          track('view_unit_position', params);
+        }
+        observer.disconnect();
+      }
+    }, {threshold: 0.5});
+    observedPositions.set(modal, observer);
+    observer.observe(image);
+    image.addEventListener('load', function() {
+      if (observedPositions.get(modal) === observer && !viewedPositions.has(params.plant_id)) {
+        observer.unobserve(image);
+        observer.observe(image);
+      }
+    }, {once:true});
+  }
+  document.addEventListener('click', function(e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var plantButton = target.closest('[data-smart-plant-open]');
+    if (plantButton) {
+      var section = plantButton.closest('[data-plugin="smart-plant"]');
+      var root = section && section.querySelector('.smart-plant');
+      var modal = root && root.querySelector('[data-smart-plant-modal]');
+      // O plugin move o modal para um portal durante a primeira abertura.
+      if (!modal && section) {
+        var sectionId = section.getAttribute('data-section-id');
+        modal = Array.from(document.querySelectorAll('[data-smart-plant-portal]')).find(function(p) {
+          return p.getAttribute('data-section-id') === sectionId;
+        });
+        modal = modal && modal.querySelector('[data-smart-plant-modal]');
+      }
+      if (root && modal) {
+        var id = plantButton.getAttribute('data-smart-plant-open');
+        var plants = [];
+        try { plants = JSON.parse(root.dataset.plants || '[]'); } catch (_) {}
+        var plant = plants.find(function(p) { return String(p.id) === id; });
+        if (plant) {
+          var params = {plant_id: id, plant_code: plant.code || '', plant_title: plant.title || ''};
+          var mode = root.dataset.contentMode === 'ambientes' ? 'amenities' : 'floor_plan';
+          // Aguarda o handler nativo abrir o modal; não conta abertura rejeitada.
+          setTimeout(function() {
+            if (!modal.classList.contains('is-open')) return;
+            activePlants.set(modal, {params:params, mode:mode, action:root.dataset.actionMode, hasWhatsApp:!!String(root.dataset.whatsNumber||'').replace(/\D/g,'')});
+            track(mode === 'floor_plan' ? 'view_floor_plan' : 'view_amenity', params);
+            if (mode === 'floor_plan') watchPosition(modal, params);
+          }, 0);
+        }
+      }
+      return;
+    }
+    var action = target.closest('[data-smart-plant-action]');
+    if (action) {
+      var panel = action.closest('[data-smart-plant-modal]');
+      var active = panel && activePlants.get(panel);
+      if (active && panel.classList.contains('is-open')) {
+        if (active.action === 'whatsapp' && active.hasWhatsApp) {
+          track('whatsapp_click', Object.assign({contact_source:'smart_plant'}, active.params));
+        } else {
+          track('contact_cta_click', Object.assign({contact_source:'smart_plant'}, active.params));
+        }
+      }
+      return;
+    }
+    var anchor = target.closest('a[href]');
+    if (anchor && isWhatsApp(anchor.href)) {
+      track('whatsapp_click', {contact_source:sourceFor(anchor)});
+      return;
+    }
+    if (anchor && anchor.getAttribute('href') === '#contato') {
+      track('contact_cta_click', {contact_source:sourceFor(anchor)});
+      return;
+    }
+    var slide = target.closest('.c360-slide');
+    // Desktop pode carregar o 360 automaticamente: só registra após ação humana.
+    if (slide && slide.classList.contains('is-current') && target.closest('.c360-open,.c360-poster')) {
+      if (slide.classList.contains('is-live')) trackTourStart(slide);
+      else {
+        var observer = new MutationObserver(function() {
+          if (slide.classList.contains('is-live')) { trackTourStart(slide); observer.disconnect(); }
+          else if (!slide.classList.contains('is-loading')) observer.disconnect();
+        });
+        observer.observe(slide, {attributes:true,attributeFilter:['class']});
+        setTimeout(function(){observer.disconnect();}, 20000);
+      }
+    }
+  }, true);
+  document.addEventListener('pointerdown', function(e) {
+    var target = e.target;
+    var slide = target instanceof Element && target.closest('.c360-slide.is-live');
+    if (!slide || !target.closest('.c360-view')) return;
+    trackTourStart(slide);
+    gesture = {slide:slide, id:e.pointerId, x:e.clientX, y:e.clientY};
+  }, true);
+  document.addEventListener('pointermove', function(e) {
+    if (!gesture || gesture.id !== e.pointerId) return;
+    var slide = gesture.slide;
+    if (!slide.classList.contains('is-live')) {gesture = null; return;}
+    if (Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) >= 24 && !engagedScenes.has(slide)) {
+      engagedScenes.add(slide);
+      track('virtual_tour_engaged', sceneParams(slide));
+    }
+  }, {capture:true, passive:true});
+  ['pointerup','pointercancel'].forEach(function(type){
+    document.addEventListener(type, function(e){if (gesture && gesture.id === e.pointerId) gesture = null;}, true);
+  });
+  document.addEventListener('submit', function(e) {
+    if (e.target instanceof Element && e.target.closest('[data-plugin="form-sender-v4"]')) {
+      // Tentativa, não confirmação de recebimento nem lead qualificado.
+      track('contact_form_attempt', {contact_source:'form_sender_v4'});
+    }
+  }, true);
+})();
+</script>
+<!-- /Monet: mensuração -->
 <script src="assets/js/site.js?v=1798411628169" defer></script>
 <script src="assets/js/agentic.js" defer></script>
 </body>
